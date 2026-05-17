@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Blueprint - For James - AG1</title>
+<meta name="description" content="Funnel Blueprint - built for James / Accounting Stuff by AG1 Consulting.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Funnel Blueprint - For James">
+<meta property="og:description" content="Part of the four-piece funnel install plan built for James / Accounting Stuff by AG1 Consulting.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back"><span class="arrow">&larr;</span> Back to Hub</a>
+    <span class="nav-title">For James - AG1</span>
+  </div>
+</nav>
+
+<article class="doc">
+  <header class="doc-header">
+    <span class="doc-tag">Architecture</span>
+    <h1>Funnel Blueprint - James / Accounting Stuff</h1>
+  </header>
+
+  
+<p><strong>Prepared:</strong> 2026-05-17
+<strong>Lead architecture doc.</strong> Maps the current funnel, the target funnel, and the four installs sequenced.</p>
+<hr />
+<h2>Current Funnel (As Observed)</h2>
+<pre><code>YouTube viewer (over 1M subs cumulative)
+   |
+   +--&gt; IG follower (~29K)
+   |       |
+   |       +--&gt; Website link in bio --&gt; accountingstuff.com
+   |
+   +--&gt; Video description link
+           |
+           +--&gt; accountingstuff.com hero (static, no video, no scorecard)
+                   |
+                   +--&gt; /shop (flat catalogue card grid)
+                           |
+                           +--&gt; Cheat Sheets card --&gt; Squarespace checkout --&gt; PDF download --&gt; generic email
+                           +--&gt; Practice Questions card --&gt; Squarespace checkout --&gt; PDF download --&gt; generic email
+                           +--&gt; Bundle card --&gt; Squarespace checkout --&gt; PDF download --&gt; generic email
+                           +--&gt; Membership card --&gt; Squarespace checkout --&gt; access link --&gt; generic email
+</code></pre>
+<p>Single observation: every node above the first checkout is a leak point. Every node below the first checkout is a generic single-tier flow. The audience scale and the product surface scale do not match.</p>
+<hr />
+<h2>Target Funnel (Post-Install)</h2>
+<pre><code>YouTube viewer (over 1M subs cumulative)
+   |
+   +--&gt; IG follower (~29K)
+   |       |
+   |       +--&gt; IG bio link --&gt; scorecard
+   |
+   +--&gt; Video description link
+           |
+           +--&gt; accountingstuff.com hero
+           |       |
+           |       +--&gt; 5-7 min VSL embedded above the fold
+           |               |
+           |               +--&gt; CTA --&gt; scorecard
+           |
+           +--&gt; /shop
+                   |
+                   +--&gt; VSL embedded above each product card
+                   +--&gt; Scorecard CTA in sidebar
+
+   scorecard (90-sec, persona-router)
+       |
+       +--&gt; Student-track route --&gt; Practice Questions buy + Cheat Sheets bundle
+       +--&gt; Bookkeeper-track route --&gt; QuickBooks-focused bundle + Membership invitation
+       +--&gt; Small-business-owner-track route --&gt; Financial-statement + inventory bundle
+       +--&gt; Senior-track route (top band) --&gt; Cohort application landing
+
+   Cohort application landing
+       |
+       +--&gt; Typeform application (4 min)
+               |
+               +--&gt; Manual approval workflow
+                       |
+                       +--&gt; Approved --&gt; enrolment link + cohort onboarding sequence
+                       +--&gt; Too early --&gt; routed back to membership + practice questions
+                       +--&gt; Wrong fit --&gt; routed to free YouTube + scorecard re-take in 6 months
+
+   Squarespace webhook (post-purchase, all tiers)
+       |
+       +--&gt; Tag buyer by product on the ESP
+               |
+               +--&gt; Cheat Sheets buyer --&gt; sequence A
+               +--&gt; Practice Questions buyer --&gt; sequence B
+               +--&gt; Bundle buyer --&gt; sequence C
+               +--&gt; Membership buyer --&gt; sequence D (cohort upgrade path)
+</code></pre>
+<hr />
+<h2>The Four Installs, Sequenced</h2>
+<h3>Install 01 - VSL Pre-Sell</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accountingstuff.com hero</td>
+<td>5-7 min VSL above the fold</td>
+<td>Day 3 embed live, Day 5 captioned</td>
+</tr>
+<tr>
+<td>/shop product card pages</td>
+<td>VSL embed above each product description</td>
+<td>Day 5</td>
+</tr>
+<tr>
+<td>Membership product card</td>
+<td>VSL embed above the description</td>
+<td>Day 5</td>
+</tr>
+<tr>
+<td>Cohort application landing</td>
+<td>Same VSL embedded above the application</td>
+<td>Day 6</td>
+</tr>
+</tbody>
+</table>
+<p>James's required time: one VSL record day (Day 3). Everything else parallel-built.</p>
+<h3>Install 02 - The Scorecard</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question design</td>
+<td>10-12 questions across role / exam track / software / bottleneck / time-to-commit</td>
+<td>Day 1-2</td>
+</tr>
+<tr>
+<td>Scoring algorithm</td>
+<td>3-route output (student / bookkeeper / small business owner) + senior-track top-band trigger</td>
+<td>Day 2</td>
+</tr>
+<tr>
+<td>Routing rules</td>
+<td>One-click routing to matched buy surface OR cohort application</td>
+<td>Day 2-3</td>
+</tr>
+<tr>
+<td>Readout copy</td>
+<td>In James's voice, calibrated off transcript</td>
+<td>Day 3</td>
+</tr>
+<tr>
+<td>Embed</td>
+<td>YouTube descriptions, IG bio link, homepage CTA, /shop sidebar, end-card on flagship videos</td>
+<td>Day 4-5</td>
+</tr>
+</tbody>
+</table>
+<h3>Install 03 - The Cohort Tier</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cohort name and price band lock</td>
+<td>One-on-one with James</td>
+<td>Day 1</td>
+</tr>
+<tr>
+<td>Cohort landing copy</td>
+<td>Application-only, capped, in James's register</td>
+<td>Day 2-3</td>
+</tr>
+<tr>
+<td>Typeform application</td>
+<td>4 min, 8-10 questions, manual review</td>
+<td>Day 3</td>
+</tr>
+<tr>
+<td>Application scoring + approval workflow</td>
+<td>Manual review process, 48-hour SLA</td>
+<td>Day 4</td>
+</tr>
+<tr>
+<td>Post-application email sequence</td>
+<td>Approved / too-early / wrong-fit forks</td>
+<td>Day 4-5</td>
+</tr>
+<tr>
+<td>Cohort onboarding sequence</td>
+<td>Week 0 prep, Week 1 kickoff, weekly cadence</td>
+<td>Day 5-6</td>
+</tr>
+<tr>
+<td>Alumnus surface for cycle-two recruitment</td>
+<td>Hidden URL for inaugural cycle, public for cycle two</td>
+<td>Day 7</td>
+</tr>
+</tbody>
+</table>
+<h3>Install 04 - The Segmented Welcome Flow</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squarespace webhook handler</td>
+<td>Captures purchase event, tags buyer by product</td>
+<td>Day 2</td>
+</tr>
+<tr>
+<td>ESP tag map</td>
+<td>Cheat Sheets / Practice Questions / Bundle / Membership / Cohort tags</td>
+<td>Day 2</td>
+</tr>
+<tr>
+<td>Sequence A (Cheat Sheets)</td>
+<td>Day 0 welcome + drill cadence + Day 7 cross-sell + Day 14 membership invite</td>
+<td>Day 4</td>
+</tr>
+<tr>
+<td>Sequence B (Practice Questions)</td>
+<td>Day 0 welcome + study routine + Day 14 membership invite</td>
+<td>Day 4</td>
+</tr>
+<tr>
+<td>Sequence C (Bundle)</td>
+<td>Day 0 welcome + Day 14 membership invite + Day 30 cohort waitlist</td>
+<td>Day 5</td>
+</tr>
+<tr>
+<td>Sequence D (Membership)</td>
+<td>Day 0 welcome + onboarding + Day 30 cohort application invite + Day 60 cohort waitlist re-touch</td>
+<td>Day 5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>What Sits Where, Before And After</h2>
+<h3>Before</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What it does today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accountingstuff.com hero</td>
+<td>Static text + image, no video</td>
+</tr>
+<tr>
+<td>/shop</td>
+<td>Flat catalogue card grid</td>
+</tr>
+<tr>
+<td>Cheat Sheets card</td>
+<td>One-click checkout, no pre-sell</td>
+</tr>
+<tr>
+<td>Practice Questions card</td>
+<td>One-click checkout, no pre-sell</td>
+</tr>
+<tr>
+<td>Bundle card</td>
+<td>One-click checkout, no pre-sell</td>
+</tr>
+<tr>
+<td>Membership card</td>
+<td>One-click checkout, no pre-sell</td>
+</tr>
+<tr>
+<td>Post-purchase email</td>
+<td>Generic Squarespace email</td>
+</tr>
+<tr>
+<td>Scorecard</td>
+<td>Does not exist</td>
+</tr>
+<tr>
+<td>Cohort tier</td>
+<td>Does not exist</td>
+</tr>
+<tr>
+<td>Application form</td>
+<td>Does not exist</td>
+</tr>
+<tr>
+<td>Webhook + segmentation</td>
+<td>Does not exist</td>
+</tr>
+</tbody>
+</table>
+<h3>After</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What it does post-install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accountingstuff.com hero</td>
+<td>5-7 min VSL above the fold + scorecard CTA</td>
+</tr>
+<tr>
+<td>/shop</td>
+<td>Same catalogue + VSL embedded per card + scorecard CTA in sidebar</td>
+</tr>
+<tr>
+<td>Cheat Sheets card</td>
+<td>VSL pre-sell + checkout</td>
+</tr>
+<tr>
+<td>Practice Questions card</td>
+<td>VSL pre-sell + checkout</td>
+</tr>
+<tr>
+<td>Bundle card</td>
+<td>VSL pre-sell + checkout</td>
+</tr>
+<tr>
+<td>Membership card</td>
+<td>VSL pre-sell + checkout</td>
+</tr>
+<tr>
+<td>Post-purchase email</td>
+<td>Forked by product, persona-tagged, drives membership upgrade</td>
+</tr>
+<tr>
+<td>Scorecard</td>
+<td>Live, persona-routed, email-capturing, cohort top-band trigger</td>
+</tr>
+<tr>
+<td>Cohort tier</td>
+<td>Live, application-gated, mid-tier pricing, capped cohort cap</td>
+</tr>
+<tr>
+<td>Application form</td>
+<td>Typeform live, manual approval workflow, 48-hour SLA</td>
+</tr>
+<tr>
+<td>Webhook + segmentation</td>
+<td>Live, tags every buyer on purchase event, forks 4 welcome sequences</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>The 7-Day Install Timeline</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>What ships</th>
+<th>James's time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 1</td>
+<td>Brand voice lock (off 30-min channel transcript), scorecard questions drafted, cohort name + price band locked, welcome-flow tier map</td>
+<td>60-90 min call</td>
+</tr>
+<tr>
+<td>Day 2</td>
+<td>VSL script v1 (operator-educator register, UK English), scorecard logic + routing wired, cohort + scorecard landings wireframed, webhook scaffolded</td>
+<td>Async review</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td>VSL film day, scorecard live on staging, cohort landing copy v1, welcome sequences A-D drafted</td>
+<td>VSL record (2-3 hours)</td>
+</tr>
+<tr>
+<td>Day 4</td>
+<td>VSL edit, scorecard QA, application Typeform built, webhook tested end-to-end</td>
+<td>Async review</td>
+</tr>
+<tr>
+<td>Day 5</td>
+<td>VSL embeds live on accountingstuff.com hero + all shop product cards, scorecard public, cohort Typeform live, welcome sequences A-D loaded</td>
+<td>Async review</td>
+</tr>
+<tr>
+<td>Day 6</td>
+<td>Post-application sequence loaded (approved / too-early / wrong-fit forks), welcome sequences live per buyer tier, content-origin tagging live</td>
+<td>Async review</td>
+</tr>
+<tr>
+<td>Day 7</td>
+<td>Full funnel walkthrough, cohort first-cycle date locked, cycle-one kickoff campaign drafted</td>
+<td>60-90 min walkthrough</td>
+</tr>
+</tbody>
+</table>
+<p>Total of James's required time across the 7 days: one VSL record day plus two 60-90 min calls (Day 1 + Day 7). Everything else parallel-built and reviewed async.</p>
+<hr />
+<h2>Educational Footer</h2>
+<p>Educational content only. Not regulated financial, tax, or accounting advice. Consult a licensed professional for your jurisdiction.</p>
+
+  <footer class="doc-footer">
+    <a href="index.html" class="doc-footer-link">Back to Hub</a>
+    <div class="doc-meta">Prepared 2026-05-17 &middot; Built for James / Accounting Stuff</div>
+  </footer>
+</article>
+
+</body>
+</html>
